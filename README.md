@@ -83,21 +83,39 @@ MSA extraction candidates later:
 
 ## Build and Run (Gradle)
 
-If `gradle` is not installed in your environment:
+Use the Gradle wrapper in this repository.
 
-- Install Gradle locally, or
-- Generate a Gradle wrapper elsewhere (`gradle wrapper`) and use `./gradlew`
+Requirements:
 
-Current repository state:
+- Java 17+ (Spring Boot 3.x)
 
-- `gradlew` / `gradlew.bat` are not included yet
-- Java 17+ is required to run/compile
+macOS/Linux:
 
-Example (PowerShell):
+```bash
+./gradlew bootRun
+```
+
+Windows (PowerShell):
 
 ```powershell
 $env:WORKSPACE_ROOT = "D:\workspace_ai\opencode_clone_with_java"
-gradle bootRun
+./gradlew.bat bootRun
+```
+
+Run tests:
+
+```bash
+./gradlew test
+```
+
+```powershell
+./gradlew.bat test
+```
+
+If the wrapper is not executable on macOS/Linux:
+
+```bash
+chmod +x gradlew
 ```
 
 ## API Examples
@@ -259,7 +277,10 @@ Invoke-RestMethod -Method POST http://localhost:8080/v1/llm/chat `
 
 - Java 17+ is required (Spring Boot 3.x).
 - `openai` provider is still a skeleton (`NOT_IMPLEMENTED`); use `mock` provider for local testing.
-- Gradle wrapper is not yet committed in this repository, so local `gradle` is needed unless wrapper is added.
+
+## Docs
+
+- MSA refactoring plan: `docs/refactoring-msa-package-plan.md`
 
 ## Next Steps
 
